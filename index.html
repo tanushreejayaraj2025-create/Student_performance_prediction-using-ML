@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Student Placement Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+    <div class="container">
+
+        <div class="card">
+
+            <h1>Student Placement Prediction</h1>
+
+            <p class="subtitle">
+                Random Forest Machine Learning Model
+            </p>
+
+
+            <!-- =========================================
+                 ERROR MESSAGE
+                 ========================================= -->
+
+            {% if error %}
+
+            <div class="error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- =========================================
+                 PREDICTION FORM
+                 ========================================= -->
+
+            <form action="/predict"
+                  method="POST">
+
+
+                <!-- Study Hours -->
+
+                <div class="form-group">
+
+                    <label for="study_hours">
+                        Study Hours
+                    </label>
+
+                    <input
+                        type="number"
+                        id="study_hours"
+                        name="study_hours"
+                        step="0.1"
+                        min="0"
+                        placeholder="Example: 8"
+                        value="{{ study_hours if study_hours is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Attendance -->
+
+                <div class="form-group">
+
+                    <label for="attendance">
+                        Attendance (%)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="attendance"
+                        name="attendance"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 90"
+                        value="{{ attendance if attendance is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Sleep Hours -->
+
+                <div class="form-group">
+
+                    <label for="sleep_hours">
+                        Sleep Hours
+                    </label>
+
+                    <input
+                        type="number"
+                        id="sleep_hours"
+                        name="sleep_hours"
+                        step="0.1"
+                        min="0"
+                        placeholder="Example: 7"
+                        value="{{ sleep_hours if sleep_hours is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Internet Usage -->
+
+                <div class="form-group">
+
+                    <label for="internet_usage">
+                        Internet Usage (Hours)
+                    </label>
+
+                    <input
+                        type="number"
+                        id="internet_usage"
+                        name="internet_usage"
+                        step="0.1"
+                        min="0"
+                        placeholder="Example: 5"
+                        value="{{ internet_usage if internet_usage is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Assignments -->
+
+                <div class="form-group">
+
+                    <label for="assignments_completed">
+                        Assignments Completed
+                    </label>
+
+                    <input
+                        type="number"
+                        id="assignments_completed"
+                        name="assignments_completed"
+                        step="1"
+                        min="0"
+                        placeholder="Example: 8"
+                        value="{{ assignments_completed if assignments_completed is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Previous Score -->
+
+                <div class="form-group">
+
+                    <label for="previous_score">
+                        Previous Score
+                    </label>
+
+                    <input
+                        type="number"
+                        id="previous_score"
+                        name="previous_score"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 75"
+                        value="{{ previous_score if previous_score is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Exam Score -->
+
+                <div class="form-group">
+
+                    <label for="exam_score">
+                        Exam Score
+                    </label>
+
+                    <input
+                        type="number"
+                        id="exam_score"
+                        name="exam_score"
+                        step="0.1"
+                        min="0"
+                        max="100"
+                        placeholder="Example: 85"
+                        value="{{ exam_score if exam_score is defined else '' }}"
+                        required>
+
+                </div>
+
+
+                <!-- Predict Button -->
+
+                <button type="submit">
+
+                    Predict Placement
+
+                </button>
+
+
+            </form>
+
+
+            <!-- =========================================
+                 PREDICTION RESULT
+                 ========================================= -->
+
+            {% if prediction %}
+
+            <div class="result">
+
+                <h2>Prediction Result</h2>
+
+                <div class="prediction">
+
+                    {{ prediction }}
+
+                </div>
+
+
+                <h3>Prediction Probability</h3>
+
+
+                {% for item in probabilities %}
+
+                <div class="probability-row">
+
+                    <span>
+                        {{ item.class_name }}
+                    </span>
+
+                    <span>
+                        {{ item.probability }}%
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </div>
+
+</body>
+
+</html>
